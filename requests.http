@@ -1,0 +1,31 @@
+### Start "go run ./cmd/ginnel demo" first.
+### Through the tunnel: the products of the make-believe shop
+GET http://shop.localhost:7400/api/products
+
+### Nobody has this tunnel
+GET http://nobody.localhost:7400/
+Accept: application/json
+
+### The server itself
+GET http://localhost:7400/healthz
+
+### The console's API: one recorded request with its answer
+GET http://127.0.0.1:7402/api/exchanges/1
+
+### Which requests contain a text?
+GET http://127.0.0.1:7402/api/search?q=voucher
+
+### Send a request again, as it was
+POST http://127.0.0.1:7402/api/exchanges/1/replay
+
+### Send it again with changes
+POST http://127.0.0.1:7402/api/exchanges/1/replay
+Content-Type: application/json
+
+{ "method": "POST", "path": "/webhooks/payments", "body": "{\"order\":\"P-1\"}" }
+
+### How the answer differs from the first time (use the id from the replay)
+GET http://127.0.0.1:7402/api/exchanges/2/comparison
+
+### Forget everything
+DELETE http://127.0.0.1:7402/api/exchanges

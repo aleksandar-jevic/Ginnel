@@ -1,0 +1,19 @@
+# Binaries
+bin/
+dist/
+/ginnel
+*.exe
+*.test
+*.out
+
+# The server's identity and keys
+ginnel-data/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Env
+.env

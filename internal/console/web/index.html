@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Ginnel</title>
+<link rel="icon" href="/icon.svg">
+<link rel="preload" href="/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/console.css">
+<script type="module" src="/console.js"></script>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="#/">ginnel</a>
+  <p class="state" id="state" role="status">Connecting</p>
+  <p class="route" id="route"></p>
+  <button type="button" id="copy-url" class="quiet" hidden>Copy address</button>
+</header>
+
+<section class="traffic" aria-label="Traffic of the last minute">
+  <canvas id="lanes" role="img" aria-label="Each bar is a request, as long as it took"></canvas>
+  <div class="scale">
+    <span id="scale-start"></span>
+    <ul class="legend">
+      <li class="open">Open</li>
+      <li class="fine">Finished</li>
+      <li class="warn">Status 4xx</li>
+      <li class="bad">Status 5xx</li>
+    </ul>
+    <span>now</span>
+  </div>
+  <div class="tip" id="tip" hidden></div>
+</section>
+
+<main id="main">
+  <section class="requests" aria-label="Requests">
+    <form class="filter" id="filter" role="search">
+      <input type="search" id="search" placeholder="Search everything" aria-label="Search addresses, headers and bodies" autocomplete="off" spellcheck="false">
+      <label class="check"><input type="checkbox" id="only-failed"> Only failed</label>
+      <button type="button" id="clear" class="quiet">Clear</button>
+    </form>
+    <ol id="list"></ol>
+    <div class="nothing" id="nothing" hidden></div>
+  </section>
+  <article class="detail" id="detail" tabindex="-1" aria-label="Request"></article>
+</main>
+
+<dialog id="editor" aria-labelledby="editor-title">
+  <form method="dialog" id="editor-form">
+    <h2 id="editor-title">Edit and send</h2>
+    <div class="line">
+      <label>Method <input id="edit-method" required autocomplete="off" spellcheck="false" list="methods"></label>
+      <label class="wide">Path <input id="edit-path" required autocomplete="off" spellcheck="false"></label>
+    </div>
+    <datalist id="methods"><option>GET<option>POST<option>PUT<option>PATCH<option>DELETE</datalist>
+    <label>Headers, one per line <textarea id="edit-header" rows="7" spellcheck="false"></textarea></label>
+    <label>Body <textarea id="edit-body" rows="10" spellcheck="false"></textarea></label>
+    <p class="problem" id="edit-problem" role="alert" hidden></p>
+    <div class="buttons">
+      <button type="button" class="quiet" id="edit-cancel">Cancel</button>
+      <button type="submit" class="main">Send</button>
+    </div>
+  </form>
+</dialog>
+
+<p class="toast" id="toast" role="status" hidden></p>
+<noscript>The console needs JavaScript.</noscript>
+</body>
+</html>

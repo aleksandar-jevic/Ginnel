@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pepperbox, a make-believe spice shop</title>
+<link rel="stylesheet" href="/shop.css">
+<main>
+  <header>
+    <h1>Pepperbox</h1>
+    <p>A make-believe spice shop. It runs on this computer, and you see it through the tunnel.</p>
+  </header>
+
+  <section class="bug">
+    <div>
+      <h2 id="bug-title">Payments with a voucher fail</h2>
+      <p id="bug-text">The payment service changed its format, and the shop answers with status 500. Ship the fix, then send a failed request again from the console.</p>
+    </div>
+    <button id="fix" type="button">Ship the fix</button>
+  </section>
+
+  <div class="columns">
+    <section>
+      <h2>Spices</h2>
+      <ul id="products"></ul>
+    </section>
+    <section>
+      <h2>Paid just now</h2>
+      <ol id="orders"><li class="empty">Waiting for the next payment.</li></ol>
+    </section>
+  </div>
+</main>
+<script type="module" src="/shop.js"></script>
+</html>
